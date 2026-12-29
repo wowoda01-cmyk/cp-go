@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>쿠팡 바로구매 이동 중</title>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var p=(q.get('p')||'').replace(/\D/g,'');
+  var i=(q.get('i')||'').replace(/\D/g,'');
+  var v=(q.get('v')||'').replace(/\D/g,'');
+  if(!p){location.replace('https://m.coupang.com');return;}
+  var qs='pId='+p+(i&&i!=='0'?'&itemId='+i:'')+(v&&v!=='0'?'&vendorItemId='+v:'');
+  var fb='https://link.coupang.com/re/CSHARESDP?pageKey='+p+(i&&i!=='0'?'&itemId='+i:'')+(v&&v!=='0'?'&vendorItemId='+v:'');
+  var isAndroid=/android/i.test(navigator.userAgent);
+  var target=isAndroid
+    ? 'intent://product?'+qs+'#Intent;scheme=coupang;package=com.coupang.mobile;S.browser_fallback_url='+encodeURIComponent(fb)+';end'
+    : 'coupang://product?'+qs;
+  window.__cp={target:target,scheme:'coupang://product?'+qs,fb:fb};
+  location.replace(target);
+  setTimeout(function(){try{window.close();}catch(e){}},1200);
+})();
+</script>
+<style>
+body{margin:0;background:#111;color:#fff;font-family:-apple-system,BlinkMacSystemFont,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;text-align:center;padding:24px;box-sizing:border-box}
+a{display:inline-block;margin-top:16px;padding:14px 28px;border-radius:12px;background:#346aff;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.sub{margin-top:12px;font-size:13px;color:#aaa;background:transparent;border:1px solid #333;padding:10px 20px}
+</style>
+</head>
+<body>
+<div>⚡ 쿠팡 앱 바로구매창 실행 중...</div>
+<a id="go" href="https://m.coupang.com">쿠팡 앱 바로 열기</a>
+<a id="fb" class="sub" href="https://m.coupang.com">모바일 웹으로 열기</a>
+<script>
+if(window.__cp){
+  document.getElementById('go').href=window.__cp.target;
+  document.getElementById('fb').href=window.__cp.fb;
+}
+</script>
+</body>
+</html>
